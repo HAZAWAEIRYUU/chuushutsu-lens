@@ -32,7 +32,8 @@ Webページから**メール・電話・価格・表・任意要素**を抽出�
 | クリック抽出 | 1列・〜50行・コピー | **複数列の構造化・無制限** |
 | CSVダウンロード / JSON書き出し | — | **✅** |
 
-> 決済は既定では未接続（下記「有料化の接続」まで Pro機能はロック表示、無料機能は動作）。
+> 決済は ExtensionPay（Extension ID: `chuushutsu-lens`、月額 ¥298）に接続済み。
+> 開発者モードで読み込んだ場合はテストモードになり、Stripeのテストカードで決済テスト可。
 > Pro画面テスト：Service Worker コンソールで `chrome.storage.local.set({devPro:true})`。
 
 ---
@@ -70,13 +71,13 @@ Webページから**メール・電話・価格・表・任意要素**を抽出�
 
 ---
 
-## 有料化（決済）の接続 — 残りはID設定だけ
+## 有料化（決済）— 接続済み
 
-ExtPay ライブラリ（`lib/ExtPay.js` / `lib/ExtPay.esm.js`）と manifest 設定は配置済みです。
+ExtensionPay に Extension ID **`chuushutsu-lens`**・月額プラン ¥298 で登録済み。
+`lib/pro.js` の `EXT_ID` も設定済みで、ポップアップの「⭐ Proにアップグレード」から決済ページが開きます。
 
-1. [extensionpay.com](https://extensionpay.com) で拡張を登録（Extension ID を **`chuushutsu-lens`** 等に設定、**月額プラン**を作成）。
-2. `lib/pro.js` の `EXT_ID` を、登録した Extension ID に置換。
-3. `chrome://extensions` で 🔄 リロード。ポップアップの「⭐ Proにアップグレード」から決済ページが開きます。
+- ExtPay は `lib/pro.js` で**静的 import** している。MV3 のサービスワーカーは動的 `import()` 非対応のため、動的にすると background 側の Pro 判定が silent に壊れる（popup だけ動くので注意）。
+- **本番決済を有効にするには** ExtensionPay ダッシュボードから Stripe の本人確認・銀行口座設定を完了させること（未完了の間は「live charges 不可」の警告が決済ページに出る）。
 
 > ExtPay クライアントは **AGPLv3**。配布形態によってはソース公開が関わるため、ライセンス条件をご確認ください。
 
