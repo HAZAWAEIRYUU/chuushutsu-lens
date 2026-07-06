@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="popup.css" />
+  <title>抽出レンズ</title>
+</head>
+<body>
+  <header class="app-header">
+    <span class="logo">🧲</span>
+    <h1>抽出レンズ</h1>
+  </header>
+
+  <main>
+    <div id="pro-bar" class="pro-bar" hidden></div>
+
+    <button id="start" class="btn primary big">🧲 抽出モードを開始</button>
+    <p class="hint">
+      開始すると、いまのタブでデータを抽出できます。<br>
+      レコード抽出（1件=1行で会社名＋連絡先/商品名＋価格）・<br>
+      パターン抽出・キーワード抽出・テーブル→CSV。終了は Esc。
+    </p>
+
+    <div id="msg" class="msg" hidden></div>
+  </main>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>
